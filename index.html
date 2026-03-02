@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matrimonio de Johanna & Paolo</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Cormorant Garamond', serif;
+    background-color:#f8f6f2;
+    color:#3e3e3e;
+    overflow-x:hidden;
+}
+
+/* -------- PORTADA -------- */
+
+.portada{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background-image:url('https://images.unsplash.com/photo-1529634899090-4b8c6f1c9c3e');
+    background-size:cover;
+    background-position:center;
+    position:relative;
+}
+
+.portada::after{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(255,255,255,0.75);
+}
+
+.contenido-portada{
+    position:relative;
+    text-align:center;
+    z-index:2;
+}
+
+.titulo{
+    font-family:'Playfair Display', serif;
+    font-size:42px;
+    margin-bottom:40px;
+    letter-spacing:2px;
+}
+
+.corazon{
+    width:70px;
+    height:70px;
+    border:2px solid #c6a76a;
+    transform:rotate(45deg);
+    margin:0 auto;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+.corazon:before,
+.corazon:after{
+    content:"";
+    position:absolute;
+    width:70px;
+    height:70px;
+    border:2px solid #c6a76a;
+    border-radius:50%;
+}
+
+.corazon:before{
+    top:-35px;
+    left:0;
+}
+
+.corazon:after{
+    left:-35px;
+    top:0;
+}
+
+.corazon:hover{
+    transform:rotate(45deg) scale(1.1);
+}
+
+/* -------- SECCIONES -------- */
+
+.seccion{
+    padding:150px 20px;
+    text-align:center;
+}
+
+.foto-fondo{
+    background-image:url('TU_FOTO_AQUI.jpg');
+    background-size:cover;
+    background-position:center;
+    color:white;
+    position:relative;
+}
+
+.foto-fondo::after{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.4);
+    top:0;
+    left:0;
+}
+
+.foto-contenido{
+    position:relative;
+    z-index:2;
+}
+
+h2{
+    font-family:'Playfair Display', serif;
+    font-size:48px;
+    margin-bottom:40px;
+}
+
+.fecha{
+    font-size:28px;
+    margin-bottom:60px;
+}
+
+.contador{
+    display:flex;
+    justify-content:center;
+    gap:60px;
+    font-size:32px;
+}
+
+.contador div{
+    display:flex;
+    flex-direction:column;
+}
+
+.numero{
+    font-size:48px;
+    font-weight:600;
+}
+
+.bloque{
+    max-width:600px;
+    margin:0 auto;
+}
+
+.boton{
+    margin-top:40px;
+    padding:15px 40px;
+    border:1px solid #c6a76a;
+    background:transparent;
+    cursor:pointer;
+    font-size:18px;
+    transition:0.3s;
+}
+
+.boton:hover{
+    background:#c6a76a;
+    color:white;
+}
+
+/* -------- FLORES DECORATIVAS -------- */
+
+.flores-superior{
+    height:120px;
+    background-image:url('https://images.unsplash.com/photo-1519744346363-d9d9f8c5cfa1');
+    background-size:cover;
+    background-position:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PORTADA -->
+
+<section class="portada">
+    <div class="contenido-portada">
+        <div class="titulo">Matrimonio de Johanna & Paolo</div>
+        <div class="corazon" onclick="bajar()"></div>
+    </div>
+</section>
+
+<!-- FOTO + CUENTA REGRESIVA -->
+
+<div class="flores-superior"></div>
+
+<section class="seccion foto-fondo">
+    <div class="foto-contenido">
+        <h2>Cuenta Regresiva</h2>
+        <div class="fecha">14 de noviembre</div>
+
+        <div class="contador">
+            <div>
+                <span class="numero" id="dias">0</span>
+                Días
+            </div>
+            <div>
+                <span class="numero" id="horas">0</span>
+                Horas
+            </div>
+            <div>
+                <span class="numero" id="minutos">0</span>
+                Minutos
+            </div>
+            <div>
+                <span class="numero" id="segundos">0</span>
+                Segundos
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- REGALOS -->
+
+<div class="flores-superior"></div>
+
+<section class="seccion">
+    <div class="bloque">
+        <h2>Regalos</h2>
+        <p>Si deseas hacernos un regalo, lo más importante es tu presencia.</p>
+        <button class="boton">Ver más</button>
+    </div>
+</section>
+
+<!-- CONFIRMACION -->
+
+<div class="flores-superior"></div>
+
+<section class="seccion">
+    <div class="bloque">
+        <h2>Confirmación</h2>
+        <p>¿Nos acompañas en este día tan especial?</p>
+        <button class="boton">Confirmar asistencia</button>
+    </div>
+</section>
+
+<script>
+
+function bajar(){
+    window.scrollTo({
+        top:window.innerHeight,
+        behavior:"smooth"
+    });
+}
+
+const fechaBoda = new Date("November 14, 2026 00:00:00").getTime();
+
+setInterval(function(){
+    const ahora = new Date().getTime();
+    const diferencia = fechaBoda - ahora;
+
+    const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+    const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+    const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+
+    document.getElementById("dias").innerText = dias;
+    document.getElementById("horas").innerText = horas;
+    document.getElementById("minutos").innerText = minutos;
+    document.getElementById("segundos").innerText = segundos;
+
+},1000);
+
+</script>
+
+</body>
+</html>
